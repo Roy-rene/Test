@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: #764ba2;
+        }
+        .resultat {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .signe {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .description {
+            font-size: 16px;
+            color: #555;
+        }
+        .loading {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Alphabet Generator ✨</h1>
+        <button onclick="tirerSigne()"> Tirer un signe</button>
+        <div id="resultat" class="resultat">Cliquez sur le bouton pour découvrir votre signe</div>
+    </div>
+
+    <script>
+        async function tirerSigne() {
+            const resultatDiv = document.getElementById('resultat');
+            resultatDiv.innerHTML = '<div class="loading"> Chargement...</div>';
+
+            try {
+                const response = await fetch('/fa/random');
+                if (!response.ok) {
+                    throw new Error('Erreur API');
+                }
+                const data = await response.json();
+
+                resultatDiv.innerHTML = `
+                    <div class="signe">${data.signe}</div>
+                    <div class="description">${data.description}</div>
+                `;
+            } catch (error) {
+                resultatDiv.innerHTML = '<div class="loading"> Erreur lors du tirage</div>';
+            }
+        }
+    </script>
+</body>
+</html>
