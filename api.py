@@ -1,10 +1,9 @@
-
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, send_file
 import json
 import random
 import os
 
-app = Flask(__name__, static_folder='.')
+app = Flask(__name__)
 
 def load_signes():
     try:
@@ -28,7 +27,7 @@ def random_signe():
 
 @app.route('/')
 def index():
-    return send_from_directory('.', 'index.html')
+    return send_file('index.html')
 
 if __name__ == '__main__':
     app.run(debug=True, port=3000)
